@@ -1,0 +1,20 @@
+{
+  "name": "appium-android-automation",
+  "version": "1.0.0",
+  "description": "Enterprise Appium Automation Framework for Android AR Product Visualization APP",
+  "main": "tests/android-e2e.test.js",
+  "scripts": {
+    "test": "mocha tests/**/*.test.js --timeout 120000"
+  },
+  "dependencies": {
+    "appium": "^2.11.2",
+    "dotenv": "^16.4.5",
+    "webdriverio": "^8.39.0",
+    "winston": "^3.13.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "chai": "^4.4.1",
+    "mocha": "^10.7.0"
+  }
+}

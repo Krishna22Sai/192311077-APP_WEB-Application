@@ -1,0 +1,15 @@
+export const ROUTES = {
+  HOME: "/",
+  PRODUCT_DETAILS: (id: string = ":id") => `/product/${id}`,
+  PERMISSIONS: "/permissions",
+  AR_MODE: "/ar-mode",
+  AR_SCANNING: "/ar-scanning",
+  AR_PLACEMENT: "/ar-placement",
+  AR_VIEW: "/ar-view",
+  GALLERY: "/gallery",
+  OFFLINE: "/offline",
+  CAMERA_UNSUPPORTED: "/camera-unsupported",
+  WEBXR_UNSUPPORTED: "/webxr-unsupported",
+  SERVER_ERROR: "/500",
+  NOT_FOUND: "/404",
+} as const;

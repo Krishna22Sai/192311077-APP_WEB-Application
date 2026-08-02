@@ -1,0 +1,26 @@
+config:
+  target: "http://localhost:8000/api/v1"
+  phases:
+    - name: "Baseline Load (100 VUs)"
+      duration: 60
+      arrivalRate: 120
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "AR Product API Load & Stress Workflow"
+    flow:
+      - get:
+          url: "/products/"
+      - post:
+          url: "/sessions/"
+          json:
+            device_info: "Android Pixel 7"
+            user_id: "test_user_load"
+      - post:
+          url: "/transforms/"
+          json:
+            session_id: "session_artillery"
+            scale: 1.2
+            rotation_y: 90.0

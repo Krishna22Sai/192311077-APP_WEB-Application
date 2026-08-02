@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 🌐 Internet Permission (Required for Backend API) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- 📷 Camera Permission (Required for AR) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- 📁 Storage Permission (only for older Android versions) -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!-- 📦 ARCore requirement -->
+    <uses-feature
+        android:name="android.hardware.camera.ar"
+        android:required="true" />
+
+    <application
+        android:usesCleartextTraffic="true"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApplication">
+
+        <!-- 📦 Required for ARCore / Sceneform to initialize -->
+        <meta-data
+            android:name="com.google.ar.core"
+            android:value="required" />
+
+        <!-- 🚀 Main Screen -->
+        <!-- 🚀 Select Product Screen (New Launcher) -->
+        <activity
+            android:name=".ProductSelectionActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 🚀 Main Screen -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true" />
+
+        <!-- 🔐 Permission Screen -->
+        <activity
+            android:name=".PermissionActivity"
+            android:exported="false" />
+
+        <!-- 🔍 Mode Selection Screen -->
+        <activity
+            android:name=".ModeSelectionActivity"
+            android:exported="false" />
+
+        <!-- 🔍 AR Scan Screen -->
+        <activity
+            android:name=".ARScanActivity"
+            android:exported="false" />
+
+        <!-- 📦 AR Placement Screen -->
+        <activity
+            android:name=".ARPlacementActivity"
+            android:exported="false" />
+
+        <!-- 🔄 AR Interaction Screen -->
+        <activity
+            android:name=".ARInteractionActivity"
+            android:exported="false" />
+
+        <!-- 📸 Capture Preview Screen -->
+        <activity
+            android:name=".CapturePreviewActivity"
+            android:exported="false" />
+
+        <!-- 🖼️ Saved Images / Shared Gallery Screen -->
+        <activity
+            android:name=".SavedImagesActivity"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

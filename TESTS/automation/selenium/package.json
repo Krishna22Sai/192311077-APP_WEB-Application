@@ -1,0 +1,21 @@
+{
+  "name": "selenium-ar-web-automation",
+  "version": "1.0.0",
+  "description": "Enterprise Node.js Selenium Automation Framework for AR Product Visualization UI",
+  "main": "tests/web-e2e.test.js",
+  "scripts": {
+    "test": "mocha tests/**/*.test.js --timeout 60000",
+    "test:headless": "HEADLESS=true mocha tests/**/*.test.js --timeout 60000"
+  },
+  "dependencies": {
+    "chromedriver": "^127.0.0",
+    "dotenv": "^16.4.5",
+    "selenium-webdriver": "^4.23.0",
+    "winston": "^3.13.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "chai": "^4.4.1",
+    "mocha": "^10.7.0"
+  }
+}

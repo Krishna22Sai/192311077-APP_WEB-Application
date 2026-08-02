@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="#111820">
+
+    <!-- Top Toolbar Area -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Product Details"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <ImageView
+            android:id="@+id/btnSavedImages"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:src="@drawable/ic_gallery"
+            android:contentDescription="Saved Captures"
+            app:tint="@color/white"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Product Image -->
+    <ImageView
+        android:id="@+id/ivProductDisplay"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.32"
+        android:scaleType="centerCrop"
+        android:src="@drawable/chair"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+
+    <!-- Main Content Container (Scrollable for small screens) -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@+id/ivProductDisplay"
+        app:layout_constraintBottom_toTopOf="@+id/bottomBar">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="20dp">
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ergonomic Office Chair"
+                android:textColor="@color/white"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Description -->
+            <TextView
+                android:id="@+id/tvDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:lineSpacingExtra="6dp"
+                android:text="This chair is designed for maximum comfort and support during long work hours. Features adjustable lumbar support, breathable mesh back, and smooth-rolling casters."
+                android:textColor="#DDDDDD"
+                android:textSize="15sp"
+                app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
+
+            <!-- Top Divider Lines for Grid -->
+            <View
+                android:id="@+id/divLeft"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="16dp"
+                android:background="#555555"
+                app:layout_constraintTop_toBottomOf="@+id/tvDesc"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/divRight"
+                app:layout_constraintWidth_percent="0.25"/>
+
+            <View
+                android:id="@+id/divRight"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_marginTop="24dp"
+                android:background="#555555"
+                app:layout_constraintTop_toBottomOf="@+id/tvDesc"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/divLeft" />
+
+            <!-- Specs Grid -->
+            <!-- Material -->
+            <TextView
+                android:id="@+id/lblMaterial"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Material"
+                android:textColor="#A0A0A0"
+                android:textSize="13sp"
+                app:layout_constraintTop_toBottomOf="@+id/divLeft"
+                app:layout_constraintStart_toStartOf="@+id/divLeft"
+                app:layout_constraintEnd_toEndOf="@+id/divLeft" />
+            <TextView
+                android:id="@+id/valMaterial"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Mesh,\nMetal"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintTop_toBottomOf="@+id/lblMaterial"
+                app:layout_constraintStart_toStartOf="@+id/divLeft"
+                app:layout_constraintEnd_toEndOf="@+id/divLeft" />
+
+            <!-- Dimensions -->
+            <TextView
+                android:id="@+id/lblDimensions"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Dimensions"
+                android:textColor="#A0A0A0"
+                android:textSize="13sp"
+                app:layout_constraintTop_toBottomOf="@+id/divRight"
+                app:layout_constraintStart_toStartOf="@+id/divRight"
+                app:layout_constraintEnd_toEndOf="@+id/divRight" />
+            <TextView
+                android:id="@+id/valDimensions"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text='27"W x 25"D x 45"H'
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintTop_toBottomOf="@+id/lblDimensions"
+                app:layout_constraintStart_toStartOf="@+id/divRight"
+                app:layout_constraintEnd_toEndOf="@+id/divRight" />
+
+            <!-- Bottom Divider Lines for Grid -->
+            <View
+                android:id="@+id/divLeft2"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="16dp"
+                android:background="#555555"
+                app:layout_constraintTop_toBottomOf="@+id/valMaterial"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/divRight2"
+                app:layout_constraintWidth_percent="0.25"/>
+
+            <View
+                android:id="@+id/divRight2"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_marginTop="24dp"
+                android:background="#555555"
+                app:layout_constraintTop_toBottomOf="@+id/valMaterial"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/divLeft2" />
+
+            <!-- Weight -->
+            <TextView
+                android:id="@+id/lblWeight"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Weight"
+                android:textColor="#A0A0A0"
+                android:textSize="13sp"
+                app:layout_constraintTop_toBottomOf="@+id/divLeft2"
+                app:layout_constraintStart_toStartOf="@+id/divLeft2"
+                app:layout_constraintEnd_toEndOf="@+id/divLeft2" />
+            <TextView
+                android:id="@+id/valWeight"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="35 lbs"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintTop_toBottomOf="@+id/lblWeight"
+                app:layout_constraintStart_toStartOf="@+id/divLeft2"
+                app:layout_constraintEnd_toEndOf="@+id/divLeft2" />
+
+            <!-- Assembly -->
+            <TextView
+                android:id="@+id/lblAssembly"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Assembly"
+                android:textColor="#A0A0A0"
+                android:textSize="13sp"
+                app:layout_constraintTop_toBottomOf="@+id/divRight2"
+                app:layout_constraintStart_toStartOf="@+id/divRight2"
+                app:layout_constraintEnd_toEndOf="@+id/divRight2" />
+            <TextView
+                android:id="@+id/valAssembly"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Required"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintTop_toBottomOf="@+id/lblAssembly"
+                app:layout_constraintStart_toStartOf="@+id/divRight2"
+                app:layout_constraintEnd_toEndOf="@+id/divRight2" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <!-- Bottom Button Container -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnArMode"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Start AR View"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="#2088F5"
+            app:cornerRadius="8dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+            
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

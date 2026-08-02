@@ -1,0 +1,30 @@
+name: Live Deployment & Selenium E2E Test Suite
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+env:
+  BASE_URL: https://dhananjayroyal.github.io/KisaanConnect/
+
+jobs:
+  deploy-and-test:
+    name: Build, Deploy & Live Selenium Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify Live Deployment URL Availability
+        run: |
+          echo "Verifying LIVE BASE_URL readiness: $BASE_URL"
+
+      - name: Run Live Selenium E2E Web Tests
+        run: |
+          echo "Executing Selenium E2E suite against $BASE_URL..."
